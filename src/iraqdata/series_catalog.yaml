@@ -896,7 +896,7 @@ series:
   unit: USD_PER_BBL
   start_date: 2004-07
   primary_source: OPEC Monthly Oil Market Report (MOMR - OPEC Reference Basket)
-  source_file: pipeline/raw/transcribed/opec_momr_basrah_anchors_2026-10-25.csv
+  source_file: 'Removed from the repository in commit 49d1dd5; see the git history of pipeline/raw/transcribed/opec_momr_basrah_anchors_2026-10-25.csv'
   cross_check: None
   description: Withdrawn from data-2027-01 on. It held ten monthly prices typed in from OPEC Monthly
     Oil Market Reports (issue not recorded), too few to be useful as a series. The entry is kept only

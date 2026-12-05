@@ -77,5 +77,7 @@ def test_no_match_returns_empty_frame_with_columns():
     assert list(df.columns) == RESULT_COLUMNS
 
 
-def test_empty_query_lists_all_series():
-    pd.testing.assert_frame_equal(cat.search(""), cat.list_series())
+def test_empty_query_lists_all_published_series():
+    listed = cat.list_series()
+    published = listed[listed["status"] != "withdrawn"].reset_index(drop=True)
+    pd.testing.assert_frame_equal(cat.search(""), published)

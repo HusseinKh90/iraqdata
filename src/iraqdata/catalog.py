@@ -592,7 +592,7 @@ def search(query: str) -> pd.DataFrame:
     Parameters
     ----------
     query : str
-        Keyword string to search for. An empty query lists every series.
+        Keyword string to search for. An empty query lists every published series.
 
     Returns
     -------
@@ -601,7 +601,8 @@ def search(query: str) -> pd.DataFrame:
     """
     q = _normalize_text(query).strip()
     if not q:
-        return list_series()
+        listed = list_series()
+        return listed[listed["status"] != "withdrawn"].reset_index(drop=True)
 
     aliases_by_series: dict[str, list[str]] = {}
     for alias, sid in ALIASES.items():

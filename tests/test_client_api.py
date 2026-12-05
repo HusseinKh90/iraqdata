@@ -239,6 +239,9 @@ def test_search_leaves_out_withdrawn_series_that_list_series_keeps():
     assert listed["oil_price_basrah"] == "withdrawn"
     assert "oil_price_basrah" not in set(iraqdata.search("oil")["series_id"])
     assert iraqdata.search("basrah").empty and iraqdata.search("البصرة").empty
+    everything = iraqdata.search("")
+    assert "oil_price_basrah" not in set(everything["series_id"])
+    assert len(everything) == len(listed) - 1 and list(everything.index) == list(range(len(everything)))
 
 
 def test_get_origin_returns_segments_in_period_order():
