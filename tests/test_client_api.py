@@ -234,6 +234,13 @@ def test_list_series_and_search_end_with_origin_columns():
     assert list(iraqdata.search("zzzzqqq").columns) == LOOKUP_COLUMNS
 
 
+def test_search_leaves_out_withdrawn_series_that_list_series_keeps():
+    listed = iraqdata.list_series().set_index("series_id")["status"]
+    assert listed["oil_price_basrah"] == "withdrawn"
+    assert "oil_price_basrah" not in set(iraqdata.search("oil")["series_id"])
+    assert iraqdata.search("basrah").empty and iraqdata.search("البصرة").empty
+
+
 def test_get_origin_returns_segments_in_period_order():
     df = iraqdata.get_origin("crude_production_direct")
     assert list(df.columns) == ["from", "to", "class", "official", "method", "source", "record"]
@@ -313,8 +320,9 @@ def test_client_maps_match_catalog():
 
 
 def test_list_series_status_column(monkeypatch):
-    """A withdrawn series stays listed, marked as such; none of the published series is withdrawn."""
-    assert set(iraqdata.list_series()["status"]) == {"active"}
+    """A withdrawn series stays listed, marked as such; only the Basrah price is withdrawn so far."""
+    statuses = iraqdata.list_series().set_index("series_id")["status"]
+    assert set(statuses[statuses == "withdrawn"].index) == {"oil_price_basrah"}
     real = cat.get_catalog()
     retired = dict(next(e for e in real["series"] if e["series_id"] == "money.m2"),
                    series_id="money.retired", status="withdrawn", withdrawn_in="data-2030-01")

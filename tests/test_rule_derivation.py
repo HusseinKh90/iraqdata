@@ -28,7 +28,7 @@ def test_no_rule_is_history_x3_and_every_rule_has_a_basis():
 
 def test_reviewed_rules_have_a_rationale():
     reviewed = {sid: r for sid, r in RULES.items() if r["basis"] == "reviewed"}
-    assert set(reviewed) == {"money.policy_rate", "oil_price_basrah", "oecd.dac.grants_excl_tc",
+    assert set(reviewed) == {"money.policy_rate", "oecd.dac.grants_excl_tc",
                              "oecd.dac.oda_total_net"}
     for sid, rule in reviewed.items():
         assert len(rule["rationale"]) > 40, sid

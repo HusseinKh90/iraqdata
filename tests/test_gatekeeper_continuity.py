@@ -3,7 +3,7 @@ tests.test_gatekeeper_continuity
 ================================
 A monthly, quarterly or annual series with a period missing between its first and last cannot be
 told from a source that dropped it, so the gate reports it as a [GAP] review notice. A series that
-lacks periods by design (one JODI month; the Basrah anchor months) is listed in
+lacks periods by design (one JODI month) is listed in
 pipeline/metadata/expected_gaps.yaml with the reason.
 """
 
@@ -70,10 +70,11 @@ def test_the_listed_month_is_expected_but_another_one_is_not(garden_tables):
     assert w.series == "crude_production_direct" and w.periods == ["2013-02", "2014-02"]   # 2013-02 is listed, the set is not
 
 
-def test_a_sparse_series_is_never_reported(garden_tables):
-    df = garden_tables["oil_monthly"]
-    assert "oil_price_basrah" in validate.interior_gaps(df)
-    assert not [w for w in _gaps(df, "oil_monthly") if w.series == "oil_price_basrah"]
+def test_a_sparse_series_is_never_reported(monkeypatch):
+    df = _frame([("s", "2020-01", 1.0), ("s", "2020-05", 1.0), ("s", "2023-02", 1.0)])
+    assert "s" in validate.interior_gaps(df)
+    monkeypatch.setattr(validate, "load_expected_missing", lambda: {"s": {"periods": None, "reason": "test"}})
+    assert not [w for w in _gaps(df) if w.series == "s"]
 
 
 def test_an_acknowledgement_covers_the_notice(garden_tables):
@@ -87,7 +88,7 @@ def test_an_acknowledgement_covers_the_notice(garden_tables):
 
 def test_the_expectations_file_is_well_formed():
     listed = validate.load_expected_missing()
-    assert listed["crude_production_direct"]["periods"] == {"2013-02"} and listed["oil_price_basrah"]["periods"] is None
+    assert listed["crude_production_direct"]["periods"] == {"2013-02"}
     assert all(rule["reason"].strip() for rule in listed.values())
 
 

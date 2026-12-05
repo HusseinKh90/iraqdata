@@ -898,13 +898,16 @@ series:
   primary_source: OPEC Monthly Oil Market Report (MOMR - OPEC Reference Basket)
   source_file: pipeline/raw/transcribed/opec_momr_basrah_anchors_2026-10-25.csv
   cross_check: None
-  description: Ten monthly prices typed in from OPEC Monthly Oil Market Reports (issue not recorded).
-    The other months are left empty on purpose, because a price estimated as the Brent monthly
-    mean minus a fixed discount would not be a Basrah price.
-  summary: 'Basrah crude price, OPEC MOMR anchor months only: ten prices typed in from OPEC reports (flag `U`). The other months are not estimated.'
+  description: Withdrawn from data-2027-01 on. It held ten monthly prices typed in from OPEC Monthly
+    Oil Market Reports (issue not recorded), too few to be useful as a series. The entry is kept only
+    so the releases data-2026-10 to data-2026-12 can still be read; the transcription record was
+    removed from the repository and remains in its git history.
+  summary: 'Withdrawn: Basrah crude price, OPEC MOMR anchor months only. In releases data-2026-10 to data-2026-12 only.'
+  status: withdrawn
+  withdrawn_in: data-2027-01
   origin:
   - from: 2004-07
-    to: open
+    to: 2025-11
     class: transcribed
     official: true
     method: Ten anchor months typed in from OPEC Monthly Oil Market Reports; source documents not archived

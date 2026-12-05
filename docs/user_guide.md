@@ -44,7 +44,7 @@ In the examples `id` is short for `iraqdata`. If you prefer, write `import iraqd
 
 ## 2. Find the series you need
 
-There are 82 series in thirteen subject tables. Three ways to find one:
+There are 81 series in thirteen subject tables. Three ways to find one:
 
 **Search** in English or Arabic. It looks in ids, short names, names in both languages and
 descriptions, ignores capital letters and Arabic spelling variants, and returns the best matches
@@ -85,7 +85,7 @@ short name, and you can use either:
 | `official`, `official_rate` | `fx.official` | `fiscal_balance`, `budget_balance` | `fiscal.balance` |
 | `parallel`, `parallel_rate` | `parallel_rate_iraq` | `exports`, `imports`, `trade_balance` | trade totals |
 | `cpi`, `inflation` | `cpi_headline` | `current_account` | `bop.current_account` |
-| `core_cpi` | `cpi_core` | `brent`, `basrah` | oil prices |
+| `core_cpi` | `cpi_core` | `brent` | `oil_price_brent` |
 | `oil_production` | `crude_production_secondary` | `production_direct` | `crude_production_direct` |
 | `private_credit`, `credit` | `credit.private_total`, `credit.total` | `fx_auction`, `dollar_auction` | `fx.auction_total` |
 | `net_claims_on_government` | `govt.system_net_claims` | | |
@@ -219,8 +219,8 @@ print(long["status_flag"].value_counts())    # many quarters before 2020 are U
 
 Which series carry `U` values, and why, is listed at the end of
 [series.md](https://github.com/husseinkh90/iraqdata/blob/main/docs/series.md#data-not-observed-from-an-archived-official-file).
-The main cases are the GDP quarters before 2020, the 2004–2023 fiscal values and the typed-in Basrah
-prices. Read the method note for the linked price indices
+The main cases are the GDP quarters before 2020, the 2004–2023 fiscal values and the crude
+production figures typed in from OPEC reports since April 2024. Read the method note for the linked price indices
 ([linked_inflation_method.md](https://github.com/husseinkh90/iraqdata/blob/main/docs/linked_inflation_method.md)):
 `cpi_core` before 2010 does not measure the same thing as after.
 

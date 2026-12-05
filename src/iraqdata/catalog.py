@@ -281,8 +281,6 @@ ALIASES: dict[str, str] = {
     "oil_production": "crude_production_secondary",
     "production_secondary": "crude_production_secondary",
     "production_direct": "crude_production_direct",
-    "basrah": "oil_price_basrah",
-    "basrah_price": "oil_price_basrah",
 
     # BOP & Trade shortcuts
     "current_account": "bop.current_account",
@@ -588,7 +586,7 @@ def search(query: str) -> pd.DataFrame:
     Search registered series across English & Arabic names, descriptions, and labels.
 
     Matching is case-insensitive and ignores Arabic diacritics and spelling variants.
-    Results are ranked strongest first: exact ID/alias, whole word in ID/alias/title,
+    Withdrawn series are left out (`list_series` still lists them). Results are ranked strongest first: exact ID/alias, whole word in ID/alias/title,
     partial match in ID/alias/title, then description-only matches; ties keep catalog order.
 
     Parameters
@@ -611,6 +609,8 @@ def search(query: str) -> pd.DataFrame:
 
     ranked: list[tuple[int, int, dict[str, Any]]] = []
     for index, s in enumerate(get_catalog().get("series", [])):
+        if s.get("status", "active") == "withdrawn":
+            continue
         tier = _match_tier(q, s, aliases_by_series.get(s["series_id"], []))
         if tier is None:
             continue

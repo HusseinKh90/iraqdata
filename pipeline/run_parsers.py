@@ -27,8 +27,7 @@ Run order
  8. cosit_gdp
  9. oecd_dac
 10. oil_daily            - FRED daily Brent
-11. oil_monthly          - EIA, JODI and the transcribed OPEC records; it does not read oil_daily
-                           (the Basrah months are not modelled from Brent)
+11. oil_monthly          - EIA, JODI and the transcribed OPEC record; it does not read oil_daily
 12. cbi_fx_auction       - CBI foreign-currency sales: the seed to 2023, then bulletin sheet 3-a
 13. cbi_credit           - commercial bank credit by sector: the seed to 2023, then bulletin sheets 8-a to 8-c
 14. cbi_govt_claims      - banking-system claims on government: the seed 2018-2023, then bulletin sheets 4 and 5
@@ -296,7 +295,6 @@ def _parallel_rate_source(date: str) -> List[str]:
 # Transcription records; the undated name stands for every dated version of it
 GDP_RECORD = "pipeline/raw/transcribed/cosit_gdp_quarterly.csv"
 CRUDE_DIRECT_RECORD = "pipeline/raw/transcribed/opec_momr_crude_direct.csv"
-BASRAH_RECORD = "pipeline/raw/transcribed/opec_momr_basrah_anchors.csv"
 
 
 def _jodi_source(date: str) -> Optional[List[str]]:
@@ -419,8 +417,6 @@ REGISTRY: List[ParserSpec] = [
         series_inputs={
             "crude_production_secondary": _const(["pipeline/raw/eia/INTL.zip"]),
             "crude_production_direct": _jodi_source,
-            # Transcribed OPEC MOMR anchor months only; the modelled months were withdrawn
-            "oil_price_basrah": _const([BASRAH_RECORD]),
         },
     ),
     ParserSpec(

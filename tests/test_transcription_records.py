@@ -19,9 +19,8 @@ PARSERS_DIR = REPO_ROOT / "pipeline" / "parsers"
 CATALOG = REPO_ROOT / "src" / "iraqdata" / "series_catalog.yaml"
 MANIFEST = REPO_ROOT / "pipeline" / "metadata" / "raw_manifest.yaml"
 HEADER = b"series_id,period,value,unit,source_document,page_or_table,transcriber,transcribed_on,notes\n"
-EXPECTED_ROWS = {"cosit_gdp_quarterly": 180, "opec_momr_crude_direct": 27, "opec_momr_basrah_anchors": 10}
-TABLE_OF = {"cosit_gdp_quarterly": "gdp_quarterly", "opec_momr_crude_direct": "oil_monthly",
-            "opec_momr_basrah_anchors": "oil_monthly"}
+EXPECTED_ROWS = {"cosit_gdp_quarterly": 180, "opec_momr_crude_direct": 27}
+TABLE_OF = {"cosit_gdp_quarterly": "gdp_quarterly", "opec_momr_crude_direct": "oil_monthly"}
 
 RECORDS = sorted(RECORDS_DIR.glob("*.csv"))
 
@@ -120,8 +119,7 @@ def test_bad_records_are_rejected_with_file_and_line(tmp_path, bad, message):
 
 
 def test_the_catalog_names_the_newest_record_of_each_kind():
-    for sid, kind in (("gdp.nominal", "cosit_gdp_quarterly"), ("crude_production_direct", "opec_momr_crude_direct"),
-                      ("oil_price_basrah", "opec_momr_basrah_anchors")):
+    for sid, kind in (("gdp.nominal", "cosit_gdp_quarterly"), ("crude_production_direct", "opec_momr_crude_direct")):
         newest = max(p for p in RECORDS if _stem(p) == kind)
         assert transcription.catalog_record_name(sid) == newest.name
 

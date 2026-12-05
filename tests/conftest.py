@@ -57,7 +57,7 @@ FREQ_OF = {name: name.rsplit("_", 1)[1] for name in PRODUCTION_TABLES}
 VALID_FLAGS = {"A", "P", "B", "E", "M", "U"}
 
 # What `validate.py --release` prints for the committed data: every review notice is acknowledged.
-GATE_SUMMARY = "ALL CHECKS PASSED: 17 dataset(s) verified (26,743 total observations, 0 review notice(s))."
+GATE_SUMMARY = "ALL CHECKS PASSED: 17 dataset(s) verified (26,723 total observations, 0 review notice(s))."
 
 __all__ = [
     "REPO_ROOT", "GARDEN_DIR", "SEEDS_DIR", "RELEASE_DIR", "RAW_DIR", "METADATA_DIR", "DATA_DIR",

@@ -28,6 +28,8 @@ from conftest import (
 )
 
 HISTORY_TABLES = ["gdp_quarterly"]  # the tables with a revised value (GDP 2025, revised 2026-11-16)
+# Withdrawn from production after this release (vintage 2026-12-05); the next release will not hold it
+WITHDRAWN_SINCE_RELEASE = {"oil_monthly": "oil_price_basrah"}
 DATA_FILES = sorted(
     [f"{t}.parquet" for t in PRODUCTION_TABLES] + [f"{t}.csv" for t in PRODUCTION_TABLES]
     + [f"history/{t}.{ext}" for t in HISTORY_TABLES for ext in ("parquet", "csv")]
@@ -128,13 +130,16 @@ def test_release_parquet_matches_production(table):
     """The release equals the production table exactly, with the vintages its values were published on."""
     released = pd.read_parquet(RELEASE_DIR / f"{table}.parquet").reset_index(drop=True)
     production = pd.read_parquet(GARDEN_DIR / f"{table}.parquet")
+    if table in WITHDRAWN_SINCE_RELEASE:
+        released = released[released["series_id"] != WITHDRAWN_SINCE_RELEASE[table]].reset_index(drop=True)
     assert released.equals(production.reset_index(drop=True))
     assert set(released["realtime_start"]) == RELEASE_VINTAGES.get(table, {FIRST_VINTAGE})
 
 
 def test_the_release_history_is_the_production_history():
     """The superseded values ship with the release, so as_of can return them."""
-    assert sorted(p.name for p in (GARDEN_DIR.parent / "history").glob("*.parquet")) == [f"{t}.parquet" for t in HISTORY_TABLES]
+    assert sorted(p.name for p in (GARDEN_DIR.parent / "history").glob("*.parquet")) == sorted(
+        f"{t}.parquet" for t in [*HISTORY_TABLES, *WITHDRAWN_SINCE_RELEASE])
     for table in HISTORY_TABLES:
         released = pd.read_parquet(RELEASE_DIR / "history" / f"{table}.parquet").reset_index(drop=True)
         production = pd.read_parquet(GARDEN_DIR.parent / "history" / f"{table}.parquet").reset_index(drop=True)

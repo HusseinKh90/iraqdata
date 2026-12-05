@@ -22,7 +22,7 @@ def manifest():
 def _made_up(manifest):
     """A correction from a hash that names no file to the hash of an archived file."""
     files, _ = manifest
-    return {"id": "PC1", "table": "oil_monthly", "series": ["oil_price_basrah"], "from": "2004-01", "to": "2026-10",
+    return {"id": "PC1", "table": "oil_monthly", "series": ["crude_production_direct"], "from": "2004-01", "to": "2026-10",
             "published_hash": "0123456789abcdef", "corrected_hash": files[0]["sha256"][:16],
             "releases": ["data-2026-10"], "applied": "in_place"}
 
