@@ -356,6 +356,31 @@ acknowledged:
   date: '2026-10-27'
   review_by: '2031-10-27'
   settled: true
+- series: crude_production_direct
+  check: jump
+  periods:
+  - 2026-03
+  - 2026-04
+  - 2026-05
+  - 2026-06
+  - 2026-07
+  - 2026-08
+  - 2026-09
+  values:
+    2026-02: 4140.0
+    2026-03: 1906.0
+    2026-04: 1494.0
+    2026-05: 1759.0
+    2026-06: 2090.0
+    2026-07: 2901.0
+    2026-08: 3746.0
+    2026-09: 4399.0
+  reason: Values as published in the OPEC Monthly Oil Market Report (direct communication, Table 5 - 8);
+    a collapse in March 2026, which EIA production (crude_production_secondary, to 2026-06) also shows,
+    and a recovery to September. Reviewed as a genuine movement, not a data or processing error.
+  reviewer: HusseinKh90
+  date: '2026-12-24'
+  review_by: '2027-12-24'
 - series: crude_production_secondary
   check: jump
   periods:
