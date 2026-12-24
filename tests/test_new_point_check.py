@@ -126,8 +126,8 @@ def test_the_calibration_in_the_settings_file_is_what_the_data_gives(garden_tabl
                 z_by_age.append((z, len(group) - 1 - index))
     z = np.array([a for a, _ in z_by_age])
     age = np.array([b for _, b in z_by_age])
-    assert (series, tested) == (67, 6285)
-    assert {k: int((z > k).sum()) for k in (8, 12, 15, 20, 30)} == {8: 99, 12: 59, 15: 37, 20: 26, 30: 15}
-    assert int(((z > 15) & (age < 3)).sum()) == 2
+    assert (series, tested) == (67, 6288)
+    assert {k: int((z > k).sum()) for k in (8, 12, 15, 20, 30)} == {8: 106, 12: 65, 15: 43, 20: 29, 30: 17}
+    assert int(((z > 15) & (age < 3)).sum()) == 4
     header = (METADATA_DIR / "new_point_check.yaml").read_text(encoding="utf-8")
-    assert "67 such series, 6,285 points" in header and "k = 15: 37 (0.59%)" in header
+    assert "67 such series, 6,288 points" in header and "k = 15: 43 (0.68%)" in header

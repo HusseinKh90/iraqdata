@@ -857,6 +857,16 @@ files:
   - parser: oil_monthly
     use: parsed
   status: parsed
+- path: pipeline/raw/transcribed/opec_momr_crude_direct_2026-12-24.csv
+  size: 10402
+  sha256: 4bc33681e8854ec701404a7ab60ce4587919a78310174f1e84a89e4d3528a81f
+  origin: Transcription record of values typed in from publications
+  acquired: '2026-12-24'
+  source_ref: opec_momr
+  consumers:
+  - parser: oil_monthly
+    use: parsed
+  status: parsed
 - path: pipeline/seeds/cbi_credit_monthly_seed.xlsx
   size: 12985
   sha256: 352fc0c09a5f80e6795b0429826c6c2f19ff92b713cd30b1f6b54cd921c096f9

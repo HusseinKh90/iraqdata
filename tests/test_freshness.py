@@ -144,7 +144,7 @@ def test_release_check_passes_on_current_data():
 # had stopped updating: fx.official after 2023-12-13 and parallel_rate_iraq after 2023-08-03.
 # Every other table is unchanged.
 STALE_FEED_BASELINE_LINE = (
-    "ALL CHECKS PASSED: 17 dataset(s) verified (25,239 total observations, 0 review notice(s))."
+    "ALL CHECKS PASSED: 17 dataset(s) verified (25,245 total observations, 0 review notice(s))."
 )
 LAST_DAY = {"fx.official": "2023-12-13", "parallel_rate_iraq": "2023-08-03"}
 

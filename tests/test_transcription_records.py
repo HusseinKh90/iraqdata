@@ -19,7 +19,7 @@ PARSERS_DIR = REPO_ROOT / "pipeline" / "parsers"
 CATALOG = REPO_ROOT / "src" / "iraqdata" / "series_catalog.yaml"
 MANIFEST = REPO_ROOT / "pipeline" / "metadata" / "raw_manifest.yaml"
 HEADER = b"series_id,period,value,unit,source_document,page_or_table,transcriber,transcribed_on,notes\n"
-EXPECTED_ROWS = {"cosit_gdp_quarterly": 180, "opec_momr_crude_direct": 27, "opec_momr_basrah_anchors": 10}
+EXPECTED_ROWS = {"cosit_gdp_quarterly": 180, "opec_momr_crude_direct": 30, "opec_momr_basrah_anchors": 10}
 TABLE_OF = {"cosit_gdp_quarterly": "gdp_quarterly", "opec_momr_crude_direct": "oil_monthly",
             "opec_momr_basrah_anchors": "oil_monthly"}
 
