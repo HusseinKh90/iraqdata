@@ -9,12 +9,15 @@ All notable changes to `iraqdata` are documented here. The format follows
 
 ### Data
 
+- Data release `data-2027-01` (81 series in 13 tables, 25,379 observations): `crude_production_direct` is
+  corrected from 2025-10 and extended to 2026-09, and `oil_price_basrah` is withdrawn (both below). Every
+  other value is the same as in `data-2026-12`.
 - Data release `data-2026-12`: 2025 GDP at current prices from the CSGIS 2025 preliminary quarterly
   estimates (`pipeline/raw/cosit/`, record `cosit_gdp_quarterly_2026-11-16.csv`). GDP 2025-Q2 is revised
   from 82,673,353 to 82,102,269.6 million IQD and oil GDP 2025-Q1 from 30,663,390 to 30,663,490; the
   other changes are rounding. Constant-price values are unchanged. The superseded values ship in the
   release's `history/` folder, so `as_of` returns them.
-- Correction (production data, in the next data release): `crude_production_direct` from 2025-10 to
+- Correction (in `data-2027-01`): `crude_production_direct` from 2025-10 to
   2026-06 did not match the direct-communication table of the OPEC Monthly Oil Market Report. It stayed
   near 3,900 thousand barrels a day while OPEC gives 1,906, 1,494, 1,759 and 2,090 for March to June 2026;
   October 2025 to February 2026 were 3-6% too low. The nine months are replaced and 2026-07 to 2026-09
@@ -28,7 +31,7 @@ All notable changes to `iraqdata` are documented here. The format follows
 
 - `oil_price_basrah` (Basrah crude price) is withdrawn: it held only ten typed-in OPEC MOMR months.
   Its rows leave the production data (`pipeline/data/garden/oil_monthly.parquet`) at vintage 2026-12-24
-  and move to the vintage history, so the next data release (`data-2027-01`) will not contain it, while
+  and move to the vintage history, so data release `data-2027-01` does not contain it, while
   `as_of` before that date still returns the ten values. Releases `data-2026-10` to `data-2026-12` are
   unchanged. Its transcription record (`opec_momr_basrah_anchors_2026-10-25.csv`), parser code,
   gatekeeper rules, update schedule, flag policy and the `basrah` and `basrah_price` aliases are

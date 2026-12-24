@@ -22,7 +22,7 @@ import iraqdata.storage as storage
 from conftest import GARDEN_DIR, PINNED_TAG, RELEASE_DIR, build_release, write_marker
 
 TABLE = "money_banking_monthly"
-NEXT_TAG = "data-2027-01"  # a made-up next release
+NEXT_TAG = "data-2027-02"  # a made-up next release
 
 
 def _modified_table_bytes() -> bytes:
@@ -46,7 +46,7 @@ def local_dir(tmp_path, monkeypatch):
 
 @pytest.fixture
 def next_release(tmp_path, fake_github):
-    """Release data-2027-01: data-2026-12 with one money value changed."""
+    """Release data-2027-02: data-2027-01 with one money value changed."""
     folder = build_release(tmp_path / NEXT_TAG, files={f"{TABLE}.parquet": _modified_table_bytes()})
     fake_github.add_release(NEXT_TAG, folder)
     return folder
@@ -143,7 +143,7 @@ def test_latest_resolves_to_newest_data_release(fake_github):
     fake_github.listed[storage.DEFAULT_REPO] = [
         {"tag_name": "v1.0.0", "draft": False, "prerelease": False},
         {"tag_name": PINNED_TAG, "draft": False, "prerelease": False},
-        {"tag_name": "data-2026-12", "draft": True, "prerelease": False},
+        {"tag_name": "data-2027-03", "draft": True, "prerelease": False},
         {"tag_name": NEXT_TAG, "draft": False, "prerelease": True},
     ]
     source = iraqdata.get_data_source()

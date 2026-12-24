@@ -122,13 +122,13 @@ def test_tier1_validator_passes(garden_tables, name):
 
 
 def test_production_observation_count_matches_release(garden_tables):
-    """Production has the release's row count plus three crude_production_direct months, less the ten Basrah values (vintage 2026-12-24)."""
+    """Production has the release's row count: the release was exported from it and nothing was published since."""
     total = sum(len(df) for df in garden_tables.values())
     descriptor = json.loads((RELEASE_DIR / "datapackage.json").read_text(encoding="utf-8"))
     declared = sum(r["rows"] for r in descriptor["resources"]
                    if r["path"].endswith(".parquet") and not r["path"].startswith("history/"))
     assert total == 25379
-    assert total == declared + 3 - 10
+    assert total == declared
 
 
 # =====================================================================
