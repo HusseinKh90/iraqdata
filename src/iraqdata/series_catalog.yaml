@@ -864,13 +864,15 @@ series:
   start_date: 2007-01
   primary_source: JODI-Oil (INDPROD, 2007-Mar 2024); OPEC MOMR Direct Communication
     (Apr 2024+)
-  source_file: pipeline/raw/jodi/jodi_iraq_<year>.csv (2007-01 to 2024-03) & pipeline/raw/transcribed/opec_momr_crude_direct_2026-10-25.csv
+  source_file: pipeline/raw/jodi/jodi_iraq_<year>.csv (2007-01 to 2024-03) & pipeline/raw/transcribed/opec_momr_crude_direct_2026-12-24.csv
     (2024-04 on)
   cross_check: None
   description: 'Monthly crude oil production reported by the Iraqi Ministry of Oil through direct
-    communication: read from the JODI-Oil database to March 2024, then typed in from OPEC Monthly
-    Oil Market Report figures whose source documents are not archived (status flag U).'
-  summary: 'Iraq crude production reported by the Ministry of Oil: read from JODI to March 2024, then typed in from OPEC MOMR figures (flag `U`).'
+    communication: read from the JODI-Oil database to March 2024, then transcribed from OPEC Monthly
+    Oil Market Report figures (status flag U). From October 2025 each value cites its report and table.
+    April 2024 to September 2025 is not verified and is probably too high: OPEC gives averages of 3,632 for
+    2025-Q2 and 3,751 for 2025-Q3, against 3,913 and 3,902 here.'
+  summary: 'Iraq crude production reported by the Ministry of Oil: read from JODI to March 2024, then transcribed from OPEC MOMR (flag `U`); April 2024 to September 2025 is not verified and probably too high.'
   origin:
   - from: 2007-01
     to: 2024-03
@@ -880,14 +882,23 @@ series:
     source: JODI-Oil World Database (pipeline/raw/jodi/jodi_iraq_<year>.csv)
     source_ref: jodi_oil
   - from: 2024-04
-    to: open
+    to: 2025-09
     class: transcribed
     official: true
     method: Typed in from OPEC Monthly Oil Market Report direct-communication figures; source document not
-      archived
+      archived, and the values do not match the quarterly and annual averages OPEC publishes
     source: OPEC Monthly Oil Market Report (issue and table not recorded)
     source_ref: opec_momr
-    record: pipeline/raw/transcribed/opec_momr_crude_direct_2026-10-25.csv
+    record: pipeline/raw/transcribed/opec_momr_crude_direct_2026-12-24.csv
+  - from: 2025-10
+    to: open
+    class: transcribed
+    official: true
+    method: Transcribed from the direct-communication table (Table 5 - 8) of the OPEC Monthly Oil Market
+      Report; each row of the record cites its report and web page, which are not archived here
+    source: OPEC Monthly Oil Market Report (report and table cited per value)
+    source_ref: opec_momr
+    record: pipeline/raw/transcribed/opec_momr_crude_direct_2026-12-24.csv
 - series_id: oil_price_basrah
   name_en: Basrah crude price, OPEC MOMR anchor months (transcribed)
   name_ar: معدل سعر نفط البصرة (خام البصرة الخفيف / المتوسط)

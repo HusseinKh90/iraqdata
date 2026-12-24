@@ -28,6 +28,9 @@ from conftest import (
 )
 
 HISTORY_TABLES = ["gdp_quarterly"]  # the tables with a revised value (GDP 2025, revised 2026-11-16)
+# Corrected in production after this release (table: vintage); the next release will hold the correction.
+# crude_production_direct: 2025-10 to 2026-06 replaced and 2026-07 to 2026-09 added
+CORRECTED_SINCE_RELEASE = {"oil_monthly": "2026-12-24"}
 DATA_FILES = sorted(
     [f"{t}.parquet" for t in PRODUCTION_TABLES] + [f"{t}.csv" for t in PRODUCTION_TABLES]
     + [f"history/{t}.{ext}" for t in HISTORY_TABLES for ext in ("parquet", "csv")]
@@ -128,13 +131,20 @@ def test_release_parquet_matches_production(table):
     """The release equals the production table exactly, with the vintages its values were published on."""
     released = pd.read_parquet(RELEASE_DIR / f"{table}.parquet").reset_index(drop=True)
     production = pd.read_parquet(GARDEN_DIR / f"{table}.parquet")
+    if table in CORRECTED_SINCE_RELEASE:  # undo the correction: the release must equal what it replaced
+        unchanged = production[production["realtime_start"] != CORRECTED_SINCE_RELEASE[table]]
+        replaced = pd.read_parquet(GARDEN_DIR.parent / "history" / f"{table}.parquet")
+        assert len(production) - len(unchanged) == 12 and len(replaced) == 9
+        production = pd.concat([unchanged, replaced[production.columns]]).sort_values(["date", "series_id"])
+        released = released.sort_values(["date", "series_id"]).reset_index(drop=True)
     assert released.equals(production.reset_index(drop=True))
     assert set(released["realtime_start"]) == RELEASE_VINTAGES.get(table, {FIRST_VINTAGE})
 
 
 def test_the_release_history_is_the_production_history():
     """The superseded values ship with the release, so as_of can return them."""
-    assert sorted(p.name for p in (GARDEN_DIR.parent / "history").glob("*.parquet")) == [f"{t}.parquet" for t in HISTORY_TABLES]
+    assert sorted(p.name for p in (GARDEN_DIR.parent / "history").glob("*.parquet")) == sorted(
+        f"{t}.parquet" for t in [*HISTORY_TABLES, *CORRECTED_SINCE_RELEASE])
     for table in HISTORY_TABLES:
         released = pd.read_parquet(RELEASE_DIR / "history" / f"{table}.parquet").reset_index(drop=True)
         production = pd.read_parquet(GARDEN_DIR.parent / "history" / f"{table}.parquet").reset_index(drop=True)

@@ -72,7 +72,7 @@ in the `origin` and `official` columns of `iraqdata.list_series()`, and in full 
 | Series | Frequency | Unit | Starts | Description |
 | :--- | :---: | :---: | :---: | :--- |
 | `crude_production_secondary` | Monthly | Th. Barrels/Day | 2004-01 | Iraq crude production estimated by secondary sources (U.S. EIA International Energy Statistics). |
-| `crude_production_direct` | Monthly | Th. Barrels/Day | 2007-01 | Iraq crude production reported by the Ministry of Oil: read from JODI to March 2024, then typed in from OPEC MOMR figures (flag `U`). |
+| `crude_production_direct` | Monthly | Th. Barrels/Day | 2007-01 | Iraq crude production reported by the Ministry of Oil: read from JODI to March 2024, then transcribed from OPEC MOMR (flag `U`); April 2024 to September 2025 is not verified and probably too high. |
 | `oil_price_basrah` | Monthly | USD per Barrel | 2004-07 | Basrah crude price, OPEC MOMR anchor months only: ten prices typed in from OPEC reports (flag `U`). The other months are not estimated. |
 | `oil_price_brent` | Daily | USD per Barrel | 2004-01-06 | Daily Europe Brent spot crude oil price (U.S. EIA via FRED). |
 
@@ -236,7 +236,7 @@ Generated from `src/iraqdata/series_catalog.yaml` by `pipeline/docs_origin.py`; 
 | `fx.auction_transfers` | observed 2020-01..2023-12; observed 2024-01..open |
 | `fx.auction_total` | observed 2020-01..2023-12; observed 2024-01..open |
 | `crude_production_secondary` | observed 2004-01..open |
-| `crude_production_direct` | observed 2007-01..2024-03; transcribed 2024-04..open |
+| `crude_production_direct` | observed 2007-01..2024-03; transcribed 2024-04..2025-09; transcribed 2025-10..open |
 | `oil_price_basrah` | transcribed 2004-07..open |
 | `oil_price_brent` | observed 2004-01-06..open |
 | `cpi.headline_1993` | observed 2004-01..open |
@@ -298,7 +298,8 @@ These periods are derived, modelled, transcribed by hand, of unknown origin, or 
 | `govt.system_deposits` | 2018-01..open | derived | Computed as govt.cbi_deposits + govt.bank_deposits | Central Bank of Iraq (CBI) |
 | `govt.system_net_claims` | 2018-01..open | derived | Computed as govt.cbi_net_claims + govt.bank_net_claims | Central Bank of Iraq (CBI) |
 | `parallel_rate_iraq` | 2023-01-01..open | observed (unofficial) | Read from the Iraq-parallel-exchange-rate dataset (Baghdad close of dealer quotes) | HusseinKh90/Iraq-parallel-exchange-rate dealer consensus (CC-BY 4.0) |
-| `crude_production_direct` | 2024-04..open | transcribed | Typed in from OPEC Monthly Oil Market Report direct-communication figures; source document not archived | OPEC Monthly Oil Market Report (issue and table not recorded); record `pipeline/raw/transcribed/opec_momr_crude_direct_2026-10-25.csv` |
+| `crude_production_direct` | 2024-04..2025-09 | transcribed | Typed in from OPEC Monthly Oil Market Report direct-communication figures; source document not archived, and the values do not match the quarterly and annual averages OPEC publishes | OPEC Monthly Oil Market Report (issue and table not recorded); record `pipeline/raw/transcribed/opec_momr_crude_direct_2026-12-24.csv` |
+| `crude_production_direct` | 2025-10..open | transcribed | Transcribed from the direct-communication table (Table 5 - 8) of the OPEC Monthly Oil Market Report; each row of the record cites its report and web page, which are not archived here | OPEC Monthly Oil Market Report (report and table cited per value); record `pipeline/raw/transcribed/opec_momr_crude_direct_2026-12-24.csv` |
 | `oil_price_basrah` | 2004-07..open | transcribed | Ten anchor months typed in from OPEC Monthly Oil Market Reports; source documents not archived | OPEC Monthly Oil Market Report (issues not recorded); record `pipeline/raw/transcribed/opec_momr_basrah_anchors_2026-10-25.csv` |
 | `cpi_headline` | 2004-01..open | derived (unofficial) | Linked from the four published CPI bases (1993, 2007, 2012, 2022 = 100) by a December one-month overlap, switching base each January after an overlap year (flag B); see docs/linked_inflation_method.md | Central Bank of Iraq & COSIT |
 | `cpi_core` | 2004-01..open | derived (unofficial) | Linked from the four published CPI bases (1993, 2007, 2012, 2022 = 100) by a December one-month overlap, switching base each January after an overlap year (flag B); see docs/linked_inflation_method.md | Central Bank of Iraq & COSIT |
