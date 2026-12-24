@@ -27,12 +27,9 @@ from conftest import (
     read_release_csv,
 )
 
-HISTORY_TABLES = ["gdp_quarterly"]  # the tables with a revised value (GDP 2025, revised 2026-11-16)
-# Corrected in production after this release (table: vintage); the next release will hold the correction.
-# crude_production_direct: 2025-10 to 2026-06 replaced and 2026-07 to 2026-09 added
-CORRECTED_SINCE_RELEASE = {"oil_monthly": "2026-12-24"}
-# Withdrawn from production after this release (vintage 2026-12-24); the next release will not hold it
-WITHDRAWN_SINCE_RELEASE = {"oil_monthly": "oil_price_basrah"}
+# The tables with a revised or withdrawn value: GDP 2025 (revised 2026-11-16); crude_production_direct 2025-10 to
+# 2026-06 (corrected 2026-12-24) and oil_price_basrah (withdrawn 2026-12-24)
+HISTORY_TABLES = ["gdp_quarterly", "oil_monthly"]
 DATA_FILES = sorted(
     [f"{t}.parquet" for t in PRODUCTION_TABLES] + [f"{t}.csv" for t in PRODUCTION_TABLES]
     + [f"history/{t}.{ext}" for t in HISTORY_TABLES for ext in ("parquet", "csv")]
@@ -90,7 +87,7 @@ def test_release_contains_exactly_the_expected_files():
 def test_checksums_cover_and_match_all_data_files():
     assert verify_checksums(RELEASE_DIR) == []
     lines = [ln for ln in (RELEASE_DIR / "checksums.sha256").read_text(encoding="utf-8").splitlines() if ln.strip()]
-    assert len(lines) == 28
+    assert len(lines) == 30
     assert sorted(ln.split()[-1].lstrip("*") for ln in lines) == DATA_FILES
 
 
@@ -122,9 +119,11 @@ def test_csv_and_parquet_are_identical(table):
 
 
 # Every value was first published with data-2026-10 or, for the three tables added since, from the CBI
-# bulletin of 2026-11-12; GDP 2025 was revised from the CSGIS record of 2026-11-16
+# bulletin of 2026-11-12; GDP 2025 was revised from the CSGIS record of 2026-11-16 and crude_production_direct
+# corrected from the OPEC record of 2026-12-24
 RELEASE_VINTAGES = {"credit_monthly": {"2026-11-12"}, "fx_auction_monthly": {"2026-11-12"},
-                    "govt_claims_monthly": {"2026-11-12"}, "gdp_quarterly": {"2026-10-28", "2026-11-16"}}
+                    "govt_claims_monthly": {"2026-11-12"}, "gdp_quarterly": {"2026-10-28", "2026-11-16"},
+                    "oil_monthly": {"2026-10-28", "2026-12-24"}}
 FIRST_VINTAGE = "2026-10-28"
 
 
@@ -133,27 +132,28 @@ def test_release_parquet_matches_production(table):
     """The release equals the production table exactly, with the vintages its values were published on."""
     released = pd.read_parquet(RELEASE_DIR / f"{table}.parquet").reset_index(drop=True)
     production = pd.read_parquet(GARDEN_DIR / f"{table}.parquet")
-    if table in CORRECTED_SINCE_RELEASE:  # undo the correction and the withdrawal: the release must equal what they replaced
-        unchanged = production[production["realtime_start"] != CORRECTED_SINCE_RELEASE[table]]
-        replaced = pd.read_parquet(GARDEN_DIR.parent / "history" / f"{table}.parquet")
-        gone = replaced["series_id"] == WITHDRAWN_SINCE_RELEASE[table]
-        assert replaced.loc[gone, "source_hash"].eq("withdrawn").sum() == 10 and gone.sum() == 20  # each value and its marker
-        replaced = replaced[replaced["source_hash"] != "withdrawn"]
-        assert len(production) - len(unchanged) == 12 and len(replaced) == 9 + 10
-        production = pd.concat([unchanged, replaced[production.columns]]).sort_values(["date", "series_id"])
-        released = released.sort_values(["date", "series_id"]).reset_index(drop=True)
     assert released.equals(production.reset_index(drop=True))
     assert set(released["realtime_start"]) == RELEASE_VINTAGES.get(table, {FIRST_VINTAGE})
 
 
 def test_the_release_history_is_the_production_history():
     """The superseded values ship with the release, so as_of can return them."""
-    assert sorted(p.name for p in (GARDEN_DIR.parent / "history").glob("*.parquet")) == sorted(
-        f"{t}.parquet" for t in [*HISTORY_TABLES, *CORRECTED_SINCE_RELEASE])
+    assert sorted(p.name for p in (GARDEN_DIR.parent / "history").glob("*.parquet")) == [f"{t}.parquet" for t in HISTORY_TABLES]
     for table in HISTORY_TABLES:
         released = pd.read_parquet(RELEASE_DIR / "history" / f"{table}.parquet").reset_index(drop=True)
         production = pd.read_parquet(GARDEN_DIR.parent / "history" / f"{table}.parquet").reset_index(drop=True)
         assert released.equals(production)
+
+
+def test_the_release_holds_the_corrected_crude_and_no_basrah_price():
+    """data-2026-12 had crude_production_direct near 3,900 in March to June 2026, and ten Basrah prices."""
+    oil = pd.read_parquet(RELEASE_DIR / "oil_monthly.parquet")
+    direct = oil[oil["series_id"] == "crude_production_direct"].set_index("date")["value"]
+    assert direct.loc["2026-03":"2026-09"].tolist() == [1906.0, 1494.0, 1759.0, 2090.0, 2901.0, 3746.0, 4399.0]
+    assert set(oil["series_id"]) == {"crude_production_direct", "crude_production_secondary"}
+    history = pd.read_parquet(RELEASE_DIR / "history" / "oil_monthly.parquet")
+    values = history[history["source_hash"] != "withdrawn"]
+    assert values["series_id"].value_counts().to_dict() == {"oil_price_basrah": 10, "crude_production_direct": 9}
 
 
 # =====================================================================
@@ -172,7 +172,7 @@ def test_descriptor_records_building_code_version(descriptor):
 
 
 def test_descriptor_lists_one_resource_per_data_file(descriptor):
-    assert len(descriptor["resources"]) == 28
+    assert len(descriptor["resources"]) == 30
     assert sorted(r["path"] for r in descriptor["resources"]) == DATA_FILES
 
 

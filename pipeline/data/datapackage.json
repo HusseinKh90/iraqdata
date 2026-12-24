@@ -4,7 +4,7 @@
   "title": "Iraq Macroeconomic Data Package",
   "description": "Open, documented, and reproducible macroeconomic data package for Iraq. Covers monetary aggregates, official and parallel exchange rates, crude oil production and prices, consumer price inflation, public finances, balance of payments, merchandise trade, quarterly national accounts (GDP), and external cross-border banking. Compiled and derived data are licensed CC-BY-4.0; source data remain subject to each publisher's terms, listed under `sources`.",
   "version": "1.1.0",
-  "release": "data-2026-12",
+  "release": "data-2027-01",
   "homepage": "https://github.com/husseinkh90/iraqdata",
   "contributors": [
     {
@@ -1293,7 +1293,7 @@
         "unit": "TB_PER_D",
         "source": "JODI-Oil / OPEC MOMR",
         "startDate": "2007-01",
-        "description": "Monthly crude oil production reported by the Iraqi Ministry of Oil through direct communication: read from the JODI-Oil database to March 2024, then typed in from OPEC Monthly Oil Market Report figures whose source documents are not archived (status flag U).",
+        "description": "Monthly crude oil production reported by the Iraqi Ministry of Oil through direct communication: read from the JODI-Oil database to March 2024, then transcribed from OPEC Monthly Oil Market Report figures (status flag U). From October 2025 each value cites its report and table. April 2024 to September 2025 is not verified and is probably too high: OPEC gives averages of 3,632 for 2025-Q2 and 3,751 for 2025-Q3, against 3,913 and 3,902 here.",
         "origin": [
           {
             "from": "2007-01",
@@ -1306,13 +1306,23 @@
           },
           {
             "from": "2024-04",
+            "to": "2025-09",
+            "class": "transcribed",
+            "official": true,
+            "method": "Typed in from OPEC Monthly Oil Market Report direct-communication figures; source document not archived, and the values do not match the quarterly and annual averages OPEC publishes",
+            "source": "OPEC Monthly Oil Market Report (issue and table not recorded)",
+            "source_ref": "opec_momr",
+            "record": "pipeline/raw/transcribed/opec_momr_crude_direct_2026-12-24.csv"
+          },
+          {
+            "from": "2025-10",
             "to": "open",
             "class": "transcribed",
             "official": true,
-            "method": "Typed in from OPEC Monthly Oil Market Report direct-communication figures; source document not archived",
-            "source": "OPEC Monthly Oil Market Report (issue and table not recorded)",
+            "method": "Transcribed from the direct-communication table (Table 5 - 8) of the OPEC Monthly Oil Market Report; each row of the record cites its report and web page, which are not archived here",
+            "source": "OPEC Monthly Oil Market Report (report and table cited per value)",
             "source_ref": "opec_momr",
-            "record": "pipeline/raw/transcribed/opec_momr_crude_direct_2026-10-25.csv"
+            "record": "pipeline/raw/transcribed/opec_momr_crude_direct_2026-12-24.csv"
           }
         ],
         "official": false,
@@ -1331,11 +1341,11 @@
         "unit": "USD_PER_BBL",
         "source": "OPEC MOMR",
         "startDate": "2004-07",
-        "description": "Ten monthly prices typed in from OPEC Monthly Oil Market Reports (issue not recorded). The other months are left empty on purpose, because a price estimated as the Brent monthly mean minus a fixed discount would not be a Basrah price.",
+        "description": "Withdrawn from data-2027-01 on. It held ten monthly prices typed in from OPEC Monthly Oil Market Reports (issue not recorded), too few to be useful as a series. The entry is kept only so the releases data-2026-10 to data-2026-12 can still be read; the transcription record was removed from the repository and remains in its git history.",
         "origin": [
           {
             "from": "2004-07",
-            "to": "open",
+            "to": "2025-11",
             "class": "transcribed",
             "official": true,
             "method": "Ten anchor months typed in from OPEC Monthly Oil Market Reports; source documents not archived",
@@ -1345,7 +1355,7 @@
           }
         ],
         "official": false,
-        "status": "active",
+        "status": "withdrawn",
         "sources": [
           "opec_momr"
         ]
@@ -4423,19 +4433,18 @@
       "profile": "tabular-data-resource",
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
-      "bytes": 8982,
-      "hash": "sha256:2ccab479bc668f150c84ee0f0de3ed94178180ac508696ee6374e8c34ba03da7",
-      "rows": 513,
+      "bytes": 8853,
+      "hash": "sha256:4b0e36018d19c33c49f4a309f7b03b5a512b3c661caac64b35c143358db4585e",
+      "rows": 506,
       "frequency": "monthly",
       "temporal": {
         "start": "2004-01",
-        "end": "2026-06"
+        "end": "2026-09"
       },
-      "seriesCount": 3,
+      "seriesCount": 2,
       "series": [
         "crude_production_direct",
-        "crude_production_secondary",
-        "oil_price_basrah"
+        "crude_production_secondary"
       ],
       "schema": {
         "fields": [
@@ -4487,19 +4496,18 @@
       "profile": "tabular-data-resource",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 41355,
-      "hash": "sha256:cc34f8d65e093ac8540707b52f7583a262f1d303ae793b98663c84d35593a9f9",
-      "rows": 513,
+      "bytes": 40850,
+      "hash": "sha256:145700878a495408c069b236e07767d810f409224177583be462fbf07b1a165c",
+      "rows": 506,
       "frequency": "monthly",
       "temporal": {
         "start": "2004-01",
-        "end": "2026-06"
+        "end": "2026-09"
       },
-      "seriesCount": 3,
+      "seriesCount": 2,
       "series": [
         "crude_production_direct",
-        "crude_production_secondary",
-        "oil_price_basrah"
+        "crude_production_secondary"
       ],
       "schema": {
         "fields": [
@@ -4752,6 +4760,116 @@
       "hash": "sha256:c35157ffb987db76dfa6e6eb58087cae478003342abcb12ec4dbd16533311109",
       "rows": 8,
       "description": "Superseded vintages of gdp_quarterly (append-only vintage history)",
+      "schema": {
+        "fields": [
+          {
+            "name": "date",
+            "type": "string",
+            "description": "ISO period representation (YYYY-MM-DD daily, YYYY-MM monthly, YYYY-Qn quarterly, YYYY annual)"
+          },
+          {
+            "name": "series_id",
+            "type": "string",
+            "description": "Canonical indicator code in dataset.series format (e.g. money.m2, fiscal.balance)"
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "description": "Pure numeric float value without formatting, commas, or placeholders"
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "description": "Native unit and scale as published (e.g. BILLION_IQD, MILLION_USD, INDEX)"
+          },
+          {
+            "name": "status_flag",
+            "type": "string",
+            "description": "SDMX observation status: A = normal, P = provisional, B = break, E = estimated, M = missing, U = low reliability (includes hand-transcribed values whose source document is not archived)"
+          },
+          {
+            "name": "realtime_start",
+            "type": "string",
+            "description": "ISO publication/release snapshot date tracking vintage provenance"
+          },
+          {
+            "name": "source_hash",
+            "type": "string",
+            "description": "SHA-256 fingerprint of the raw source file for 100% provenance verification"
+          }
+        ],
+        "primaryKey": [
+          "date",
+          "series_id",
+          "realtime_start"
+        ]
+      }
+    },
+    {
+      "name": "oil_monthly-history-parquet",
+      "path": "history/oil_monthly.parquet",
+      "profile": "tabular-data-resource",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4751,
+      "hash": "sha256:176d98bd15ccf9afb8e0c32e1ed2ae456557c71559c718f583536e1861a254e4",
+      "rows": 29,
+      "description": "Superseded vintages of oil_monthly (append-only vintage history)",
+      "schema": {
+        "fields": [
+          {
+            "name": "date",
+            "type": "string",
+            "description": "ISO period representation (YYYY-MM-DD daily, YYYY-MM monthly, YYYY-Qn quarterly, YYYY annual)"
+          },
+          {
+            "name": "series_id",
+            "type": "string",
+            "description": "Canonical indicator code in dataset.series format (e.g. money.m2, fiscal.balance)"
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "description": "Pure numeric float value without formatting, commas, or placeholders"
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "description": "Native unit and scale as published (e.g. BILLION_IQD, MILLION_USD, INDEX)"
+          },
+          {
+            "name": "status_flag",
+            "type": "string",
+            "description": "SDMX observation status: A = normal, P = provisional, B = break, E = estimated, M = missing, U = low reliability (includes hand-transcribed values whose source document is not archived)"
+          },
+          {
+            "name": "realtime_start",
+            "type": "string",
+            "description": "ISO publication/release snapshot date tracking vintage provenance"
+          },
+          {
+            "name": "source_hash",
+            "type": "string",
+            "description": "SHA-256 fingerprint of the raw source file for 100% provenance verification"
+          }
+        ],
+        "primaryKey": [
+          "date",
+          "series_id",
+          "realtime_start"
+        ]
+      }
+    },
+    {
+      "name": "oil_monthly-history-csv",
+      "path": "history/oil_monthly.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "bytes": 2139,
+      "hash": "sha256:7e63cd0031195858275751e0b80c75e269f30560b269a0da845d561484085bc2",
+      "rows": 29,
+      "description": "Superseded vintages of oil_monthly (append-only vintage history)",
       "schema": {
         "fields": [
           {

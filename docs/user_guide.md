@@ -334,8 +334,9 @@ print(then[["date", "value", "realtime_start"]].tail())
 `as_of` needs a release that ships a `history/` folder, which a release has once some published
 value has been revised or withdrawn. `data-2026-10` and `data-2026-11` have none and raise
 `NoVintageHistoryError`. From `data-2026-12`, the history holds the 2025 GDP values that the CSGIS
-2025 preliminary estimates revised on 2026-11-16. A series that did not exist on the date gives an
-empty result and a warning.
+2025 preliminary estimates revised on 2026-11-16. From `data-2027-01`, it also holds the
+`crude_production_direct` values corrected on 2026-12-24. A series that did not exist on the date
+gives an empty result and a warning.
 
 ## 10. Errors and warnings
 
