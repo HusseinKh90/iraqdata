@@ -31,6 +31,8 @@ HISTORY_TABLES = ["gdp_quarterly"]  # the tables with a revised value (GDP 2025,
 # Corrected in production after this release (table: vintage); the next release will hold the correction.
 # crude_production_direct: 2025-10 to 2026-06 replaced and 2026-07 to 2026-09 added
 CORRECTED_SINCE_RELEASE = {"oil_monthly": "2026-12-24"}
+# Withdrawn from production after this release (vintage 2026-12-24); the next release will not hold it
+WITHDRAWN_SINCE_RELEASE = {"oil_monthly": "oil_price_basrah"}
 DATA_FILES = sorted(
     [f"{t}.parquet" for t in PRODUCTION_TABLES] + [f"{t}.csv" for t in PRODUCTION_TABLES]
     + [f"history/{t}.{ext}" for t in HISTORY_TABLES for ext in ("parquet", "csv")]
@@ -131,10 +133,13 @@ def test_release_parquet_matches_production(table):
     """The release equals the production table exactly, with the vintages its values were published on."""
     released = pd.read_parquet(RELEASE_DIR / f"{table}.parquet").reset_index(drop=True)
     production = pd.read_parquet(GARDEN_DIR / f"{table}.parquet")
-    if table in CORRECTED_SINCE_RELEASE:  # undo the correction: the release must equal what it replaced
+    if table in CORRECTED_SINCE_RELEASE:  # undo the correction and the withdrawal: the release must equal what they replaced
         unchanged = production[production["realtime_start"] != CORRECTED_SINCE_RELEASE[table]]
         replaced = pd.read_parquet(GARDEN_DIR.parent / "history" / f"{table}.parquet")
-        assert len(production) - len(unchanged) == 12 and len(replaced) == 9
+        gone = replaced["series_id"] == WITHDRAWN_SINCE_RELEASE[table]
+        assert replaced.loc[gone, "source_hash"].eq("withdrawn").sum() == 10 and gone.sum() == 20  # each value and its marker
+        replaced = replaced[replaced["source_hash"] != "withdrawn"]
+        assert len(production) - len(unchanged) == 12 and len(replaced) == 9 + 10
         production = pd.concat([unchanged, replaced[production.columns]]).sort_values(["date", "series_id"])
         released = released.sort_values(["date", "series_id"]).reset_index(drop=True)
     assert released.equals(production.reset_index(drop=True))

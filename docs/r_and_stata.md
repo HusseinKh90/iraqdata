@@ -20,7 +20,7 @@ one Parquet file with the same content):
 |---|---|---|
 | `money_banking_monthly.csv` | money, reserves, bank rates | year-month, `2024-08` |
 | `prices_monthly.csv` | consumer prices (`cpi_headline`, `cpi_core` and their bases) | year-month, `2024-08` |
-| `oil_monthly.csv` | crude production, Basrah price | year-month, `2024-08` |
+| `oil_monthly.csv` | crude production | year-month, `2024-08` |
 | `credit_monthly.csv` | commercial bank credit by sector | year-month, `2024-08` |
 | `govt_claims_monthly.csv` | banking-system claims on and deposits of the government | year-month, `2024-08` |
 | `fx_auction_monthly.csv` | CBI foreign currency sales (dollar auction) | year-month, `2024-08` |

@@ -51,13 +51,14 @@ def test_every_example_runs(monkeypatch, tmp_path, fresh_memory_cache):
 
 
 def test_the_counts_and_lists_are_the_libraries(fresh_memory_cache):
-    assert f"There are {len(iraqdata.list_series())} series in thirteen subject tables" in TEXT
+    published = iraqdata.list_series().query("status == 'active'")
+    assert f"There are {len(published)} series in thirteen subject tables" in TEXT
     assert len(iraqdata.list_tables()) == 13
     for table in iraqdata.list_tables():
         assert f"`{table}`" in TEXT, table
     for category in iraqdata.list_categories():
         assert f"`{category}`" in TEXT, category
-    for unit in sorted(set(iraqdata.list_series()["unit"])):
+    for unit in sorted(set(published["unit"])):
         assert f"`{unit}`" in TEXT, unit
 
 

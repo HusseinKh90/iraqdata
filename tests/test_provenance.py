@@ -139,7 +139,7 @@ def test_series_inputs_stay_within_declared_inputs(garden_tables):
     """
     Every file a series claims to come from is one of its parser's declared input globs, or of
     a parser it runs after (a series derived from an intermediate garden file carries the hash
-    of the raw file behind it, e.g. Basrah from oil_daily's FRED CSV).
+    of the raw file behind it, e.g. a series read from oil_daily's FRED CSV).
     """
     problems = []
     for table, df in garden_tables.items():

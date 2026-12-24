@@ -21,7 +21,7 @@ from iraqdata.schema import CANONICAL_COLUMNS
 
 
 def test_catalog_loads_all_82_series():
-    """Verify that the catalog loads exactly 82 series across 9 families."""
+    """Verify that the catalog loads exactly 82 series (81 published, 1 withdrawn) across 9 families."""
     df = cat.list_series()
     assert isinstance(df, pd.DataFrame)
     assert len(df) == 82, f"Expected 82 series, got {len(df)}"
