@@ -490,15 +490,6 @@ series:
     basis: statistical
     derived_through: '2026-10-28'
     reviewed: '2026-10-28'
-  oil_price_basrah:
-    unit: USD_PER_BBL
-    min: 5.0
-    max: 290.0
-    sign: positive
-    jump: {measure: log, threshold: 1.0986}
-    basis: reviewed
-    rationale: Only 10 transcribed OPEC anchor months, often years apart, too few for a statistical limit. Basrah tracks Brent within a few dollars, so the envelope is Brent's statistical one (half its lowest, twice its highest daily price) and a jump is limited to x3 between anchors (the largest on record is x0.48, 2013-02 to 2017-09).
-    reviewed: '2026-10-26'
   # --- prices_monthly
   cpi.core_1993:
     unit: INDEX

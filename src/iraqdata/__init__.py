@@ -18,7 +18,7 @@ Quickstart:
     df_fiscal = id.get_table("fiscal_annual")
 
     # 4. Reproducibility: pin a release and see which data are in use
-    id.set_release("data-2026-10")
+    id.set_release("data-2026-12")
     print(id.get_data_source())
 
     # 5. Status flags next to values, and values as published on a past date

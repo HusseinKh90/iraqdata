@@ -72,6 +72,8 @@ def test_segments_cover_every_published_period(catalog, published):
 def test_records_exist_in_the_manifest(catalog):
     listed = {e["path"] for e in yaml.safe_load(MANIFEST.read_text(encoding="utf-8"))["files"]}
     for entry in catalog:
+        if entry.get("status") == "withdrawn":
+            continue  # a withdrawn series' record may have left the archive with it
         for seg in entry["origin"]:
             if seg["class"] == "transcribed" or seg.get("record"):
                 assert seg.get("record") in listed, (entry["series_id"], seg.get("record"))
@@ -131,6 +133,7 @@ def _generated_rows():
 def test_series_tables_cover_catalog(catalog):
     import docs_origin
     rows, seen = _generated_rows()
+    catalog = [e for e in catalog if e.get("status") != "withdrawn"]  # the docs list published series only
     assert sorted(seen) == sorted(e["series_id"] for e in catalog)
     assert len(seen) == len(set(seen)), "a series appears in more than one table"
     for e in catalog:

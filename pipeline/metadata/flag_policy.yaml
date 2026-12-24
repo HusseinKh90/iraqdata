@@ -94,7 +94,6 @@ series:
   # Oil
   crude_production_secondary: {revision_window: 12, rationale: EIA revises recent months in each release cycle}
   crude_production_direct: {revision_window: 12, rationale: Monthly default; JODI and OPEC MOMR revise recent months}
-  oil_price_basrah: {revision_window: 0, rationale: Transcribed anchor months only; U outranks P}
   # COSIT national accounts: later early-warning reports revised quarters a year or more after their first figure
   # (Q1 2024 is 76,956,186 in the Q1 2024 report and 84,160,312 in the Q1 2025 one; Q4 2024 is 95,635,717 and then 93,118,655)
   gdp.nominal: {revision_window: 8, rationale: COSIT revised quarterly GDP for at least a year after its first figure}

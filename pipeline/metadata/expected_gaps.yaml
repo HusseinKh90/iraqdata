@@ -37,8 +37,3 @@ missing_periods:
     reason: >-
       JODI prints no value ("-") for Iraq's crude oil production in February 2013
       (pipeline/raw/jodi/jodi_iraq_2013.csv); the run reports it as a [MARKERS] cell.
-  - series: oil_price_basrah
-    sparse: true
-    reason: >-
-      Only the months OPEC's Monthly Oil Market Report gives are held; the months that were modelled from Brent
-      were withdrawn and the series has ended.

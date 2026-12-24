@@ -86,7 +86,8 @@ def test_exported_series_carry_status(tmp_path):
     dp = export_release.export_release(tag="test", output_dir=tmp_path / "rel", history_dir=tmp_path / "none",
                                        reference_copy=False)
     status = {s["series_id"]: s["status"] for s in dp["seriesCatalog"]["series"]}
-    assert set(status.values()) == {"active"} and status["money.m2"] == "active"
+    assert status["oil_price_basrah"] == "withdrawn" and status["money.m2"] == "active"
+    assert {sid for sid, s in status.items() if s != "active"} == {"oil_price_basrah"}
 
     # Terms of reuse and the scope of the licence travel with the release
     import yaml

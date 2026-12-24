@@ -43,8 +43,13 @@ def _cell(text) -> str:
     return " ".join(str(text).split()).replace("|", "\\|")
 
 
+def _published(catalog: dict) -> dict:
+    """The catalog without withdrawn series: the docs describe what the current data holds."""
+    return {sid: e for sid, e in catalog.items() if e.get("status", "active") != "withdrawn"}
+
+
 def render_block(catalog: Optional[dict] = None) -> str:
-    catalog = catalog if catalog is not None else flags.load_catalog()
+    catalog = _published(catalog if catalog is not None else flags.load_catalog())
     lines = [BEGIN, "", "### Origin of every series", "",
              "Generated from `src/iraqdata/series_catalog.yaml` by `pipeline/docs_origin.py`; do not edit by hand.",
              "", "| Series | Origin |", "|--------|--------|"]
@@ -91,8 +96,8 @@ def series_markers(key: str) -> tuple:
 
 
 def render_series_table(key: str, categories: Sequence[str], catalog: Optional[dict] = None) -> str:
-    """One generated table of docs/series.md: the series of `categories`, in catalog order."""
-    catalog = catalog if catalog is not None else flags.load_catalog()
+    """One generated table of docs/series.md: the published series of `categories`, in catalog order."""
+    catalog = _published(catalog if catalog is not None else flags.load_catalog())
     begin, end = series_markers(key)
     lines = [begin, "", "| Series | Frequency | Unit | Starts | Description |",
              "| :--- | :---: | :---: | :---: | :--- |"]

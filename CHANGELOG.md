@@ -24,8 +24,21 @@ All notable changes to `iraqdata` are documented here. The format follows
 - Known problem: `crude_production_direct` from 2024-04 to 2025-09 is still not verified and is probably
   too high. OPEC gives averages of 3,632 for 2025-Q2 and 3,751 for 2025-Q3, against 3,913 and 3,902 here.
 
+### Removed
+
+- `oil_price_basrah` (Basrah crude price) is withdrawn: it held only ten typed-in OPEC MOMR months.
+  Its rows leave the production data (`pipeline/data/garden/oil_monthly.parquet`) at vintage 2026-12-24
+  and move to the vintage history, so the next data release (`data-2027-01`) will not contain it, while
+  `as_of` before that date still returns the ten values. Releases `data-2026-10` to `data-2026-12` are
+  unchanged. Its transcription record (`opec_momr_basrah_anchors_2026-10-25.csv`), parser code,
+  gatekeeper rules, update schedule, flag policy and the `basrah` and `basrah_price` aliases are
+  removed; its catalog entry stays, marked `status: withdrawn`, so the older releases can still be read.
+  The package now has 81 series.
+
 ### Changed
 
+- `iraqdata.search` leaves withdrawn series out of its results; `list_series` still lists them with
+  `status` `withdrawn`. The generated tables in `docs/series.md` list published series only.
 - `pipeline/check_cosit_record.py` finds a number that a PDF's text splits with stray spaces, and counts
   a value the PDF draws only as an image (marked "read from the page image") apart, never as checked.
 

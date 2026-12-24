@@ -1,9 +1,9 @@
 """
 pipeline.parsers.parse_oil_monthly
 ==================================
-Parser for Family 3 (Oil) - Monthly Crude Oil Production & Basrah Crude Price.
+Parser for Family 3 (Oil) - Monthly Crude Oil Production.
 
-Extracts 3 monthly series (2004-01 to present):
+Extracts 2 monthly series (2004-01 to present):
 1. `crude_production_secondary`:
    - Monthly crude oil production based on secondary sources (TB_PER_D).
    - Sourced from U.S. EIA International Energy Database (`INTL.57-1-IRQ-TBPD.M`).
@@ -11,9 +11,6 @@ Extracts 3 monthly series (2004-01 to present):
    - Monthly crude oil production based on direct communication (TB_PER_D).
    - Sourced from JODI-Oil Database (`INDPROD` in KBD, 2007-01 to 2024-03) and
      OPEC MOMR Chapter 5 (Direct Communication, 2024-04+).
-3. `oil_price_basrah`:
-   - Basrah crude price (USD_PER_BBL): transcribed OPEC MOMR anchor months only. The
-     other months are not modelled as Brent minus a fixed discount.
 
 Quality & Schema Guarantees:
 - Enforces Single-Frequency Rule: output contains purely monthly observations (YYYY-MM).
@@ -46,9 +43,7 @@ JODI_NO_VALUE = {"-", ".."}  # JODI's "not available"; blank cells are no value 
 
 # Typed-in values live in archived transcription records, not in this file:
 # pipeline/raw/transcribed/opec_momr_crude_direct_<date>.csv  (direct communication, 2024-04 on)
-# pipeline/raw/transcribed/opec_momr_basrah_anchors_<date>.csv (Basrah anchor months)
 CRUDE_DIRECT_RECORD = "opec_momr_crude_direct_*.csv"
-BASRAH_RECORD = "opec_momr_basrah_anchors_*.csv"
 
 
 compute_file_hash = source_io.file_hash  # 16 hex characters of the file's SHA-256
@@ -62,7 +57,7 @@ def parse_oil_monthly(
     output_parquet_path: Optional[Path] = None
 ) -> pd.DataFrame:
     """
-    Parses EIA secondary production, JODI direct production, and Basrah crude price,
+    Parses EIA secondary production and JODI/OPEC MOMR direct production,
     generating both pipeline/seeds/opec_momr_historical.parquet and
     pipeline/data/garden/oil_monthly.parquet.
     """
@@ -163,11 +158,9 @@ def parse_oil_monthly(
             "source_hash": h,
         })
 
-    # Direct communication after JODI (2024-04 on) and 3. the Basrah crude price, both transcribed
-    # from OPEC MOMR. Basrah has only its anchor months: the other months are not modelled as the
-    # Brent monthly mean minus a fixed discount
-    units = {sid: flags.load_catalog()[sid]["unit"] for sid in ("crude_production_direct", "oil_price_basrah")}
-    for pattern, sid in ((CRUDE_DIRECT_RECORD, "crude_production_direct"), (BASRAH_RECORD, "oil_price_basrah")):
+    # Direct communication after JODI (2024-04 on), transcribed from OPEC MOMR
+    units = {sid: flags.load_catalog()[sid]["unit"] for sid in ("crude_production_direct",)}
+    for pattern, sid in ((CRUDE_DIRECT_RECORD, "crude_production_direct"),):
         record_path = transcription.newest(transcribed_dir, pattern, sid)
         record = transcription.read_transcription(record_path, units, [sid])
         for r in record.itertuples(index=False):

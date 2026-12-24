@@ -837,16 +837,6 @@ files:
   - parser: cosit_gdp
     use: parsed
   status: parsed
-- path: pipeline/raw/transcribed/opec_momr_basrah_anchors_2026-10-25.csv
-  size: 2165
-  sha256: cb8af56563dd5f86eed5d272d8bae7ab1186fcc2c705cf0b89ebb1b264132dca
-  origin: Transcription record of values typed in from publications
-  acquired: '2026-10-25'
-  source_ref: opec_momr
-  consumers:
-  - parser: oil_monthly
-    use: parsed
-  status: parsed
 - path: pipeline/raw/transcribed/opec_momr_crude_direct_2026-10-25.csv
   size: 5248
   sha256: b65dc0e827d2ce07ba6aaddcd65e72edf59c2190dbb1e1e16c0b5cd81f8c5a08

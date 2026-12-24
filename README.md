@@ -33,7 +33,7 @@ By providing a free, open-source foundation, `iraqdata` lets researchers study t
 ## Dataset Overview
 
 Data is structured as individual time series, with each representing a single economic indicator (e.g., monthly Broad Money, M2). 
-The library currently provides access to 82 distinct series across 9 core macroeconomic categories:
+The library currently provides access to 81 distinct series across 9 core macroeconomic categories:
 
 
 | Area | Examples | Original publisher |
@@ -41,14 +41,14 @@ The library currently provides access to 82 distinct series across 9 core macroe
 | Money and banking | broad money `money.m2`, policy rate `money.policy_rate`, official reserves `money.reserves_official`, commercial bank credit to the private sector `credit.private_total`, net claims of the banking system on government `govt.system_net_claims` | Central Bank of Iraq |
 | Exchange rates | official rate `fx.official`, Baghdad parallel-market rate `parallel_rate_iraq`, CBI foreign currency sales `fx.auction_total` | Central Bank of Iraq; Iraq-parallel-exchange-rate project |
 | Prices and inflation | consumer prices `cpi_headline` and `cpi_core` | CSGIS, via the Central Bank of Iraq |
-| Oil | Brent price `oil_price_brent`, Basrah price `oil_price_basrah`, crude production `crude_production_direct` | Ministry of Oil and SOMO, OPEC and JODI, U.S. EIA |
+| Oil | Brent price `oil_price_brent`, crude production `crude_production_direct` | Ministry of Oil and SOMO, OPEC and JODI, U.S. EIA |
 | Public finance | revenue `fiscal.revenue_total`, spending `fiscal.expenditure_total`, balance `fiscal.balance` | Ministry of Finance, via the Central Bank of Iraq |
 | GDP | nominal GDP `gdp.nominal`, real GDP `gdp.real`, non-oil GDP `gdp.nominal_nonoil` | CSGIS |
 | Balance of payments and trade | current account `bop.current_account`, exports `trade.exports_total`, imports `trade.imports_total` | Central Bank of Iraq |
 | Cross-border banking | claims `bis.lbs.claims_total`, liabilities `bis.lbs.liabilities_total` | Bank for International Settlements |
 | Development aid | net aid received `oecd.dac.oda_total_net` | OECD / World Bank |
 
-See the [full list of all 82 series](https://github.com/husseinkh90/iraqdata/blob/main/docs/series.md).
+See the [full list of all 81 series](https://github.com/husseinkh90/iraqdata/blob/main/docs/series.md).
 
 ## Install
 
